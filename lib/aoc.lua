@@ -52,6 +52,20 @@ function aoc.debug.timeExecution(func, ...)
     print(result)
 end
 
+function aoc.debug.printTable(tbl, indent)
+    indent = indent or 0
+    local prefix = string.rep("  ", indent)
+
+    for k, v in pairs(tbl) do
+        if type(v) == "table" then
+            print(prefix .. tostring(k) .. ":")
+            aoc.debug.printTable(v, indent + 1)
+        else
+            print(prefix .. tostring(k) .. ": " .. tostring(v))
+        end
+    end
+end
+
 -- ============================================================
 -- INPUT
 -- ============================================================
